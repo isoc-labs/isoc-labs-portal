@@ -13,8 +13,8 @@ https://browser.isoc.ooo/mcp
 
 | AI service | Availability |
 | --- | --- |
-| ChatGPT | Document search, original files and Word/PowerPoint creation verified |
-| Claude | Document search, original files and Word/PowerPoint creation verified in user testing |
+| ChatGPT | Document search, original file downloads and Word/PowerPoint creation |
+| Claude | Document search, original file downloads and Word/PowerPoint creation |
 | Gemini | Connection not yet verified; see the appendix |
 
 The public test service currently supports Stellar Cyber documentation. Other websites require separate configuration.
@@ -233,8 +233,6 @@ You can retrieve screenshots, diagrams and PDF guides directly from the document
   </Step>
 </Steps>
 
-A real ChatGPT test confirmed that a downloaded original PNG remained byte-identical inside Word and PowerPoint. User testing of Claude also reported successful insertion of five original images and download and reassembly of three large PDFs.
-
 <Accordion title="Supported files and download limits">
   | Item | Details |
   | --- | --- |
@@ -244,7 +242,7 @@ A real ChatGPT test confirmed that a downloaded original PNG remained byte-ident
   | Large files | Transferred in 512 KiB chunks |
   | File details | Name, format, size, available image dimensions and SHA-256 |
 
-  To verify an original, ask the AI to compare the saved file's SHA-256 with the hash reported by the server. The same check can be applied to images embedded in documents. JPEG, SVG and WebP passed server integration tests; actual file handling varies by AI service.
+  To verify an original, ask the AI to compare the saved file's SHA-256 with the hash reported by the server. The same check can be applied to images embedded in documents. Actual file handling varies by AI service.
 </Accordion>
 
 <Note>A preview or URL is not the same as a saved original file. Check that the AI has acquired the file before asking it to create a document. Download URLs require the existing AI connection's authentication and may not open in an ordinary browser. Never share authentication tokens. Check file sources before opening them; this service does not scan files for malware.</Note>
