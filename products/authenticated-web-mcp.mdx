@@ -84,15 +84,14 @@ Once connected, open a new chat and select ISOC Web MCP from the **+** menu, or 
 Open [Claude](https://claude.ai/) in your browser.
 
 <Steps>
-  <Step title="Open Connectors">
-    Select **Customize** in the sidebar and the **Connectors** tab at the top.
-
-    <Frame caption="Select Connectors under Customize">
-      <img src="/images/authenticated-web-mcp/claude-connectors.png" alt="Select Connectors under Customize" />
-    </Frame>
+  <Step title="Open Settings">
+    Open the Claude profile menu and select **Settings**.
+  </Step>
+  <Step title="Open Plugins">
+    Select **Plugins** in the Settings sidebar. Scroll to the bottom of the list and click **Browse plugins**.
   </Step>
   <Step title="Add a connector">
-    Click **+ Add** in the upper right, then **Add custom connector**.
+    In the plugin directory, click **Add** in the upper right, then **Add custom connector**.
 
     <Frame caption="Select Add custom connector">
       <img src="/images/authenticated-web-mcp/claude-add-menu.png" alt="Select Add custom connector" />
@@ -114,7 +113,7 @@ Open [Claude](https://claude.ai/) in your browser.
     Review the detected settings and click **Continue**. If prompted, select **Sign in now** and **Register automatically** for OAuth client registration. Leave Client ID, Client Secret and Request headers blank.
   </Step>
   <Step title="Connect">
-    Click **Add**. If a **Connect** button or sign-in prompt appears, follow it. See section 3 for the approval page. The connector appears under **Yours** in Connectors.
+    Click **Add**. If a **Connect** button or sign-in prompt appears, follow it. See section 3 for the approval page. You can check the connector under **Settings → Plugins → Connectors**.
   </Step>
 </Steps>
 
@@ -147,7 +146,7 @@ Your AI is now connected to ISOC Web MCP. You still need to sign in to the Stell
     If the AI sends a sign-in link, open it in your browser. Ask for a new link if it expires.
   </Step>
   <Step title="Enter your email">
-    Check that the browser address is on **browser.isoc.ooo** and the website shown on the page is **https://docs.stellarcyber.ai**. Enter the email address you use to access the documentation and click **Continue**.
+    Check that the browser address is on `browser.isoc.ooo` and the website shown on the sign-in page is `https://docs.stellarcyber.ai`. Enter the email address you use to access the documentation and click **Continue**.
 
     <Frame caption="Documentation site and email field">
       <img src="/images/authenticated-web-mcp/website-email.png" alt="Documentation site and email field" />
@@ -275,7 +274,7 @@ Use ISOC Web MCP to sign out of Stellar Cyber documentation.
 
 This removes the saved sign-in for that AI connection only. It does not affect other AI services or your direct browser session.
 
-To stop using MCP, disconnect it in ChatGPT Plugins or Claude Connectors. You can sign in again whenever needed.
+To stop using MCP, disconnect it in ChatGPT Plugins or Claude Settings → Plugins. You can sign in again whenever needed.
 
 ## Appendix: Gemini setup
 
