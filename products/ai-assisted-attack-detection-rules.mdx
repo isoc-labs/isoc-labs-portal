@@ -111,6 +111,28 @@ The new rules cover identifiable framework traffic and broader network indicator
 
 Unlike the previous 339, some new signatures use \`$HOME_NET\`, \`$EXTERNAL_NET\`, \`$HTTP_SERVERS\` or specific destination ports. Confirm IDS Networks settings and protected public IP ranges. HTTPS headers/bodies require plaintext or decrypted capture; QUIC, DoH and ECH may reduce visibility.
 
+### Recommended IDS network settings
+
+Configure `Sensor Profiles → IDS → Networks` according to where the sensor monitors traffic.
+
+| Deployment scenario | Home Network | External Network |
+| --- | --- | --- |
+| Internet perimeter using private IPs | Private | Public |
+| Internal east-west traffic using private IPs | Private | Any |
+| Internal private and public IP ranges | Specific (all internal ranges) | Any |
+| Perimeter with internal public ranges and strictly separated external ranges | Specific (all internal ranges) | Specific (explicit external ranges) |
+| Maximum address-based rule coverage | Any | Any (validate performance first) |
+
+**Private IP Enrichment is independent of IDS.** Adding public IP ranges under `System → Data Management → Enrichments` does not modify the sensor's Suricata `$HOME_NET`.
+
+For example, if a customer uses private IPs and an additional internal public range, choose **Home = Specific / External = Any** for east-west monitoring. Enter all required ranges explicitly: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16` (if used), and the customer's internal public range (for example, `203.0.113.0/24`, a documentation-only placeholder).
+
+**Specific replaces, rather than extends, the default Private list.** External = Public excludes only the fixed default Private ranges (RFC1918 plus IPv4 link-local); it is not the inverse of a customized Home Network. For example, with Private/Public, a rule using `$EXTERNAL_NET → $HOME_NET` cannot match private-to-private traffic by address; Private/Any permits that address combination. Specific/Public can place internal public ranges in both variables.
+
+Any/Any can increase alert volume and CPU utilization. No comparative performance benchmark is available; check Suricata CPU and packet drops before and after changing the profile. Address eligibility alone does not guarantee detection.
+
+Reference: [Modular Sensor Profiles — IDS Networks](https://docs.stellarcyber.ai/7.1.xs/Configure/Sensors/Sensor-Profile-Modular-Config.htm). This guidance is based on sensor engineering clarification; final profile UI cross-check is pending.
+
 **Research and QA-backed signature pack only.** Do not interpret controlled PCAP passes as production-grade detection accuracy.
 
 ## Previous versions and sources
