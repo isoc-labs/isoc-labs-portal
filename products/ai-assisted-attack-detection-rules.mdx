@@ -86,19 +86,6 @@ The new rules cover identifiable framework traffic and broader network indicator
 
 [View all 383 signatures, one SID per CSV row](https://raw.githubusercontent.com/isoc-labs/isoc-labs-portal/main/downloads/local-web-attack-ai-v1.2-383-catalog.csv). A signature match is **not proof of an AI-directed malicious attack**; correlate with Identity, Endpoint, Cloud and Network evidence. Velocity and multi-step identity correlation require XDR/ATH, not standalone Suricata signatures.
 
-## Tested behavior and limitations
-
-| Test | Result |
-| --- | --- |
-| Previous 339 signatures | Unchanged byte-for-byte and SHA-256 verified |
-| All 383 signatures | **383 unique SIDs; alert-only, no blocking actions** |
-| Suricata 7.0.3 | **383-rule -T PASS; 49/49 PCAP cases; 44/44 new SIDs** |
-| Suricata 8.0.1 | **383-rule -T PASS; 49/49 PCAP cases; 44/44 new SIDs** |
-| Java4Shell legacy 6-SID regression | **10/10 PASS** (7.0.3) |
-| Earlier v1.0 live Sensor evidence | **331/333** SIDs historically confirmed; SIDs \`9005017\` and \`9005055\` still unresolved |
-| v1.2 live Modular Sensor import, DP Alert and Case | **Not performed** |
-| Actual production false-positive rate or exploit success | **Not measured** |
-
 [Detailed GitHub CI evidence](https://github.com/isoc-labs/isoc-labs-portal/blob/main/docs/ISOC_QA_PROVENANCE_20261123.md). **SHA-256 of the complete 383-rule file:** \`0cb8e39aef5251f28d0a12354797c2068812bdb6d9be8ec911fb43baee1f4d92\`
 
 ## Import into Stellar Cyber 7.0 (lab first)
@@ -133,7 +120,7 @@ Any/Any can increase alert volume and CPU utilization. No comparative performanc
 
 Reference: [Modular Sensor Profiles — IDS Networks](https://docs.stellarcyber.ai/7.1.xs/Configure/Sensors/Sensor-Profile-Modular-Config.htm). This guidance is based on sensor engineering clarification; final profile UI cross-check is pending.
 
-**Research and QA-backed signature pack only.** Do not interpret controlled PCAP passes as production-grade detection accuracy.
+**Research and QA-backed signature pack only.** Do not interpret controlled PCAP passes as production-grade detection accuracy. Earlier v1.0 SIDs `9005017` and `9005055` remain unresolved.
 
 ## Previous versions and sources
 
