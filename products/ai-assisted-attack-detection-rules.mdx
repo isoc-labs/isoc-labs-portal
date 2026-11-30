@@ -103,8 +103,8 @@ The new rules cover identifiable framework traffic and broader network indicator
 
 ## Import into Stellar Cyber 7.0 (lab first)
 
-1. **Back up the existing complete \`custom_defined.rules\`.** *Import Security Rules replaces the entire custom rules file* and can discard site-specific signatures.
-2. Download the **full 383-rule file** from the link above, check its SHA-256, and merge any site-local rules as necessary.
+1. **If you have existing custom rules, merge them with this ruleset before importing.** *Import Security Rules replaces the entire custom rules file*, rather than appending rules.
+2. Download the **full 383-rule file** from the link above, verify its SHA-256, and prepare the combined file if you have existing custom rules.
 3. Use \`System → Data Source Management → Sensors → Sensors → Manage → Import Security Rules\` on a **lab Sensor**.
 4. Select the merged file and use \`Upload and Deploy\`, then check \`Sensor Profiles → IDS → Signature → Selected Rules\`, \`eve.json\` and DP Alerts.
 5. Baseline normal traffic and tune lower-specificity indicators **before production**.
