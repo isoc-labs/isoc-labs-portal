@@ -86,19 +86,6 @@ description: "Stellar Cyber 7.0: 공개 383개 Suricata 룰, 신규 15개가 포
 
 [전체 383개 룰별 SID·탐지 설명(CSV)](https://raw.githubusercontent.com/isoc-labs/isoc-labs-portal/main/downloads/local-web-attack-ai-v1.2-383-catalog.csv)에서 개별 룰을 확인할 수 있습니다. **룰 탐지만으로 공격이 AI에 의해 실행됐다고 확정할 수 없습니다.** 정상 보안 테스트 및 개발 도구에서 같은 패턴이 나타날 수 있으므로 Identity, Endpoint, Cloud, Network 상관분석이 필요합니다. 여러 이벤트의 속도·행동 연결은 Suricata 단독이 아닌 XDR/ATH에서 처리해야 합니다.
 
-## 검증 결과 및 제약사항
-
-| 항목 | 확인 결과 |
-| --- | --- |
-| 기존 339개 룰 | 바이트 단위 및 SHA-256 원본 보존 |
-| 전체 383개 룰 | **고유 SID 383개, 모두 \`alert\`, 차단 룰 없음** |
-| Suricata 7.0.3 | **383개 \`-T\` PASS, 신규 44/44 탐지, 49/49 PCAP PASS** |
-| Suricata 8.0.1 | **383개 \`-T\` PASS, 신규 44/44 탐지, 49/49 PCAP PASS** |
-| Java4Shell 회귀 | **10/10 PASS** (7.0.3) |
-| 기존 v1.0 센서 이력 | **331/333** 개별 Alert, 기존 \`9005017\`, \`9005055\`는 미해결 |
-| v1.2 실제 센서 적용 및 DP Alert/Case | **미검증** |
-| 실운영 오탐률·탐지율 | 측정하지 않음 |
-
 [Suricata 7/8 CI 증적](https://github.com/isoc-labs/isoc-labs-portal/blob/main/docs/ISOC_QA_PROVENANCE_20261123.md) · **383개 통합 파일 SHA-256:** \`0cb8e39aef5251f28d0a12354797c2068812bdb6d9be8ec911fb43baee1f4d92\`
 
 ## Stellar Cyber 7.0 적용 방법
@@ -133,7 +120,7 @@ Any/Any는 탐지 이벤트와 CPU 사용량을 증가시킬 수 있습니다. �
 
 참고: [Modular Sensor Profiles — IDS Networks](https://docs.stellarcyber.ai/7.1.xs/Configure/Sensors/Sensor-Profile-Modular-Config.htm). 센서 개발팀의 기술 답변 기준이며 Profile UI의 최종 교차 확인은 남아 있습니다.
 
-**본 패키지는 연구·QA 검증용 공개 룰셋으로 실운영 탐지 성능을 보증하지 않습니다.** 기존 2개 SID의 미해결 오탐·미탐 위험도 남아 있습니다.
+**본 패키지는 연구·QA 검증용 공개 룰셋으로 실운영 탐지 성능을 보증하지 않습니다.** 기존 v1.0의 SID `9005017`, `9005055`는 미해결 상태입니다.
 
 ## 이전 버전 및 참고 자료
 
