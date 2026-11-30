@@ -1,6 +1,6 @@
 ---
 title: "ISOC Authenticated Web MCP"
-description: "Search Stellar Cyber documentation and use its original images and attachments in ChatGPT or Claude."
+description: "Search Stellar Cyber documentation and use original images and attachments in ChatGPT, Claude, Claude Code and Codex."
 ---
 
 ## Set up once. Use anywhere.
@@ -11,13 +11,13 @@ description: "Search Stellar Cyber documentation and use its original images and
 
 Stellar Cyber technical documentation requires a one-time verification code (OTP) sent by email. Ordinary AI web search cannot reliably access the content behind that sign-in page, leaving us to look up documents, copy text and capture screenshots manually.
 
-ISOC Web MCP was built to solve this problem. Connect ChatGPT or Claude and sign in to the documentation with your own account. You can reuse the same AI connection while your session remains valid.
+ISOC Web MCP was built to solve this problem. Connect ChatGPT, Claude, Claude Code or Codex and sign in to the documentation with your own account. You can reuse the same AI connection while your session remains valid.
 
-This is particularly useful for SEs and partners who frequently travel or visit customers. Set up the connection on desktop, then use it in the mobile app with the same account. There is no need to register the MCP server again on your phone.
+This is particularly useful for SEs and partners who frequently travel or visit customers. For ChatGPT and Claude, set up the connection on desktop, then use it in the mobile app with the same account. There is no need to register the MCP server again on your phone.
 
 ### Keep using your AI as you normally do
 
-Once ISOC Web MCP is connected, there is no new software to install or workflow to learn. Simply ask ChatGPT or Claude questions or assign tasks as you normally would.
+Once ISOC Web MCP is connected, there is no new software to install or workflow to learn. Simply ask ChatGPT, Claude, Claude Code or Codex questions or assign tasks as you normally would.
 
 Your AI can use ISOC Web MCP to search official Stellar Cyber documentation, retrieve relevant information, download original images and attachments, and carry out your requested tasks.
 
@@ -29,7 +29,7 @@ Your AI can use ISOC Web MCP to search official Stellar Cyber documentation, ret
 
 I recently used this tool with ChatGPT to complete an RFP compliance spreadsheet and a PowerPoint proposal tailored to a Korean customer in just a few hours. The goal is to spend less time finding and transferring material, and more time using it.
 
-There is no software to install. Add the following server address to ChatGPT or Claude:
+No additional ISOC software is required. Add the following server address to your preferred supported AI client:
 
 ```text
 https://browser.isoc.ooo/mcp
@@ -39,15 +39,17 @@ https://browser.isoc.ooo/mcp
 | --- | --- |
 | ChatGPT | Document search, original file downloads and Word/PowerPoint creation |
 | Claude | Document search, original file downloads and Word/PowerPoint creation |
+| Claude Code | Supported — authenticated document search, original file retrieval and local document workflows (verified with 2.1.332) |
+| Codex | Supported — authenticated document search, original file retrieval and local document workflows (verified with 0.172.0) |
 | Gemini | Connection not yet verified; see the appendix |
 
-The public test service currently supports Stellar Cyber documentation. Other websites require separate configuration.
+The production service supports Stellar Cyber documentation. Claude Code and Codex support went live on November 30, 2026. Other websites require separate configuration.
 
 ## Before you start
 
-Sign in to your AI service in a desktop web browser. You also need your own email account with access to Stellar Cyber documentation.
+Sign in to your preferred AI service. For Claude Code or Codex, use the installed CLI and your existing AI account; a browser is used for OAuth consent and website sign-in. You also need your own email account with access to Stellar Cyber documentation.
 
-If you use ChatGPT, follow section 1. If you use Claude, follow section 2 instead. Then continue with section 3 (connection approval) and section 4 (website sign-in). If you use both services, connect and sign in separately for each.
+Follow section 1 for ChatGPT, section 2 for Claude, or section 2A/2B for Claude Code/Codex. Then continue with section 3 (connection approval) and section 4 (website sign-in). Each AI connection is authorized separately.
 
 ## 1. Connect ChatGPT
 
@@ -144,6 +146,29 @@ Open [Claude](https://claude.ai/) in your browser.
 In the chat composer, open **+ → Connectors** and turn on ISOC Web MCP. Try the question in section 4.
 
 <Tip>Free accounts are limited to one custom connector. For Team or Enterprise accounts, an administrator may need to add it first under **Organization settings → Connectors → Add → Custom → Web**. [Claude help](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)</Tip>
+
+## 2A. Connect Claude Code
+
+In a terminal with [Claude Code](https://code.claude.com/docs/en/mcp) installed and signed in, run:
+
+```bash
+claude mcp add --transport http isoc-web https://browser.isoc.ooo/mcp
+```
+
+Start Claude Code, enter `/mcp`, select `isoc-web` and authenticate. Follow the browser approval in section 3. If the server is already registered, retry authentication rather than removing the existing connection.
+
+## 2B. Connect Codex
+
+In a terminal with [Codex](https://learn.chatgpt.com/docs/extend/mcp) installed and signed in, run:
+
+```bash
+codex mcp add isoc-web --url https://browser.isoc.ooo/mcp
+codex mcp login isoc-web
+```
+
+Follow the browser approval in section 3, then return to Codex and ask the question in section 4. If the server is already registered, run the login command again if authentication is required.
+
+<Note>Claude Code and Codex use the same production URL and website sign-in workflow as the web clients. No separate ISOC client ID, secret or API key is required. All four clients passed scoped end-to-end checks on the deployed runtime, including authenticated search and original file retrieval. File creation depends on the client and its local environment.</Note>
 
 ## 3. Approve the connection
 
@@ -283,6 +308,7 @@ You can retrieve screenshots, diagrams and PDF guides directly from the document
 | --- | --- |
 | No custom MCP menu | Check desktop web access, plan and workspace permissions. |
 | Connection fails | Check that the server URL includes /mcp. |
+| Claude Code or Codex OAuth error | Update your client if needed and retry authentication using the existing MCP registration. If it still fails, report the client version and exact error without credentials. |
 | Sign-in required or link expired | Ask the AI for a new sign-in link. (login_required) |
 | No search results | Try different English product terms. |
 | Document or file changed (document_changed) | Ask the AI to retrieve it again from the beginning. |
@@ -302,11 +328,11 @@ Use ISOC Web MCP to sign out of Stellar Cyber documentation.
 
 This removes the saved sign-in for that AI connection only. It does not affect other AI services or your direct browser session.
 
-To stop using MCP, disconnect it in ChatGPT Plugins or Claude Settings → Plugins. You can sign in again whenever needed.
+To stop using MCP, disconnect it in ChatGPT Plugins or Claude Settings → Plugins. For Claude Code, use the `/mcp` connection controls; for Codex, use `codex mcp logout isoc-web`. Website logout and MCP disconnection are separate. You can sign in again whenever needed.
 
 ## Appendix: Gemini setup
 
-ISOC Web MCP's connection with Gemini has not yet been verified. For immediate use, choose ChatGPT or Claude.
+ISOC Web MCP's connection with Gemini has not yet been verified. For immediate use, choose ChatGPT, Claude, Claude Code or Codex.
 
 Google's standard custom app feature requires a personal US-based account, age 18 or older, History enabled and an English interface. The menu may be unavailable if your account does not meet these requirements.
 
