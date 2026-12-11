@@ -67,7 +67,8 @@
               "products/parser-studio",
               "products/ai-assisted-attack-detection-rules",
               "products/stellar-custom-threat-intelligence",
-              "products/authenticated-web-mcp"
+              "products/authenticated-web-mcp",
+              "products/datarelay-reach"
             ],
             "icon": "box"
           }
@@ -97,7 +98,8 @@
               "ko/products/parser-studio",
               "ko/products/ai-assisted-attack-detection-rules",
               "ko/products/stellar-custom-threat-intelligence",
-              "ko/products/authenticated-web-mcp"
+              "ko/products/authenticated-web-mcp",
+              "ko/products/datarelay-reach"
             ],
             "icon": "box"
           }

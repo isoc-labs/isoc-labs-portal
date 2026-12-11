@@ -34,6 +34,7 @@ flowchart TD
     P --> UPG
     P --> CLI
     P --> LINK
+    P --> REACH[DataRelay Reach\nWeb / RDP / GUI / API]
     P --> XLAB
     P --> DSP
     P --> CTRL
@@ -57,6 +58,7 @@ This is a **collection of independent tools, not one bundled platform**. Use onl
 | --- | --- | --- | --- |
 | **Data Relay Link** | Secure Remote Access + controlled outbound egress for isolated/restricted networks | [link.datarelay.run](https://link.datarelay.run/) | [GitHub](https://github.com/datarelay-labs/datarelay-link) |
 | **Data Relay Control** | Enterprise data-flow processing, policy/governance, and multi-destination delivery | [control.datarelay.run](https://control.datarelay.run/) | [GitHub](https://github.com/datarelay-labs/datarelay-control) |
+| **DataRelay Reach** | AI application access and original evidence (development preview) | [reach.datarelay.run](https://reach.datarelay.run/) | [GitHub](https://github.com/datarelay-labs/datarelay-reach) |
 | **DP Ubuntu Upgrade Mirror Manager** | Controlled DP OS + Phase 2 upgrade workflow | [dpos.isoc.ooo](https://dpos.isoc.ooo/) | [GitHub](https://github.com/isoc-labs/ubuntu-mirror-automation) |
 | **Detection Scenario Platform** | Realistic security activity and evidence for XDR/NDR POC validation | [dsp.isoc.ooo](https://dsp.isoc.ooo/) | [GitHub](https://github.com/isoc-labs/xdr-poc-script) |
 | **OpenXDR KVM Installer** | DP/Sensor/AIO deployment on KVM | [kvm.isoc.ooo](https://kvm.isoc.ooo/) | [GitHub](https://github.com/isoc-labs/OpenXDR-KVM-Installer) |
@@ -77,3 +79,5 @@ This is a **collection of independent tools, not one bundled platform**. Use onl
     Select the right project based on the problem you need to solve.
   </Card>
 </CardGroup>
+
+Reach addresses application-interface access while Link addresses connectivity and managed-host access. Integration is a long-term direction, not a current dependency.

@@ -34,6 +34,7 @@ flowchart TD
     P --> UPG
     P --> CLI
     P --> LINK
+    P --> REACH[DataRelay Reach\nWeb / RDP / GUI / API]
     P --> XLAB
     P --> DSP
     P --> CTRL
@@ -56,6 +57,7 @@ flowchart TD
 | 프로젝트 | 주요 목적 | 제품 페이지 | 소스 |
 | --- | --- | --- | --- |
 | **Data Relay Link** | 제한망/사설망의 안전한 원격 접속 + Controlled Egress | [link.datarelay.run](https://link.datarelay.run/) | [GitHub](https://github.com/datarelay-labs/datarelay-link) |
+| **DataRelay Reach** | AI 애플리케이션 접근 및 원본 증적 (개발 프리뷰) | [reach.datarelay.run](https://reach.datarelay.run/ko) | [GitHub](https://github.com/datarelay-labs/datarelay-reach) |
 | **Data Relay Control** | 기업 데이터 처리, 정책/거버넌스, 여러 목적지로 전달 | [control.datarelay.run](https://control.datarelay.run/) | [GitHub](https://github.com/datarelay-labs/datarelay-control) |
 | **DP Ubuntu Upgrade Mirror Manager** | DP OS + Phase 2 통제 업그레이드 | [dpos.isoc.ooo](https://dpos.isoc.ooo/) | [GitHub](https://github.com/isoc-labs/ubuntu-mirror-automation) |
 | **Detection Scenario Platform** | XDR/NDR POC 검증용 보안 활동 생성 및 검증 자료 기록 | [dsp.isoc.ooo](https://dsp.isoc.ooo/) | [GitHub](https://github.com/isoc-labs/xdr-poc-script) |
@@ -77,3 +79,5 @@ flowchart TD
     해결하려는 문제를 기준으로 바로 적합한 프로젝트를 선택합니다.
   </Card>
 </CardGroup>
+
+Reach는 애플리케이션 인터페이스 접근을 담당하며 Link는 연결 및 관리 호스트 접근을 담당합니다. 통합은 장기 방향이며 현재 의존성이 아닙니다.
